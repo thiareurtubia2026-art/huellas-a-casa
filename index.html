@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Huellas a Casa - Mascotas Perdidas y Encontradas</title>
+    <!-- Fuentes y Estilos -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Barra de Navegación -->
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo" onclick="cambiarVista('home')">
+                <span class="logo-icon">🐾</span> Huellas a Casa
+            </a>
+            <ul class="nav-links">
+                <li><a href="#" onclick="cambiarVista('home')">Inicio</a></li>
+                <li><a href="#" onclick="cambiarVista('publicar')">Publicar</a></li>
+                <li><a href="#" onclick="cambiarVista('home')">Mascotas</a></li>
+                <li><a href="#" onclick="alert('Sección Sobre Nosotros')">Sobre nosotros</a></li>
+            </ul>
+            <div class="nav-auth">
+                <button class="btn-text">Iniciar sesión</button>
+                <button class="btn btn-primary-outline">Registrarse</button>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        <!-- INICIO -->
+        <div id="home" class="section active">
+            
+            <!-- Hero Section (Banner Principal) -->
+            <div class="hero-banner">
+                <div class="hero-text">
+                    <h1>Ayudemos a que<br>cada mascota<br>vuelva a casa</h1>
+                    <p>Publica, busca y comparte.<br>Juntos hacemos la diferencia.</p>
+                    <button class="btn btn-primary" onclick="cambiarVista('publicar')">Publicar mascota</button>
+                </div>
+                <div class="hero-img-container">
+                    <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=800&q=80" alt="Mascotas felices">
+                </div>
+            </div>
+
+            <!-- Barra de Filtros y Búsqueda -->
+            <div class="search-filter-bar">
+                <input type="text" id="inputBuscar" placeholder="Buscar por especie, raza, color..." class="search-input" onkeyup="filtrarTexto()">
+                
+                <select id="filtroEspecie" class="select-control" onchange="filtrarAvanzado()">
+                    <option value="">Todas las especies</option>
+                    <option value="perro">Perros</option>
+                    <option value="gato">Gatos</option>
+                    <option value="otro">Exóticos</option>
+                </select>
+
+                <select id="filtroUbicacion" class="select-control" onchange="filtrarAvanzado()">
+                </select>
+
+                <button class="btn btn-dark" onclick="filtrarAvanzado()">Buscar</button>
+            </div>
+
+            <h2 class="section-title">Mascotas perdidas y encontradas</h2>
+
+            <!-- Listado Dinámico de Tarjetas -->
+            <div class="grid-cards" id="contenedorMascotas">
+                <!-- Las tarjetas se inyectan aquí ( JavaScript) -->
+            </div>
+
+            <!-- Simulación de la vista App -->
+            <div class="app-preview-section">
+                <h3 style="text-align: center; margin-bottom: 1.5rem; color: var(--dark);">También disponible en App</h3>
+                <div class="mobile-mockup">
+                    <div class="mobile-screen">
+                        <div class="mobile-header">🐾 Huellas a Casa</div>
+                        <div class="mobile-grid">
+                            <div class="mobile-card red" onclick="cambiarVista('publicar')">
+                                <span class="m-icon">🐶</span>
+                                <p>Publicar mascota perdida</p>
+                            </div>
+                            <div class="mobile-card green" onclick="cambiarVista('publicar')">
+                                <span class="m-icon">🐱</span>
+                                <p>Publicar mascota encontrada</p>
+                            </div>
+                            <div class="mobile-card" onclick="cambiarVista('home')">
+                                <span class="m-icon">🔍</span>
+                                <p>Buscar mascotas</p>
+                            </div>
+                            <div class="mobile-card" onclick="alert('Mis publicaciones')">
+                                <span class="m-icon">📋</span>
+                                <p>Mis publicaciones</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- FORMULARIO DE PUBLICACIÓN -->
+        <div id="publicar" class="section">
+            <div class="form-container">
+                <h2 style="margin-bottom: 1.5rem; color: var(--dark);">Reportar Mascota</h2>
+                <form id="formMascota" onsubmit="guardarMascota(event)">
+                    <div class="form-group">
+                        <label>Tipo de Reporte</label>
+                        <select class="form-control" id="tipoReporte">
+                            <option value="perdido"> Se Busca (Perdido)</option>
+                            <option value="encontrado"> Encontrado / Rescatado</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nombre de la mascota (o "Desconocido")</label>
+                        <input type="text" class="form-control" id="nombreMascota" required placeholder="Ej: Max">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Especie</label>
+                        <select class="form-control" id="especieMascota" required>
+                            <option value="perro">Perro</option>
+                            <option value="gato">Gato</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Descripción y Raza</label>
+                        <input type="text" class="form-control" id="descripcionMascota" required placeholder="Ej: Ojos celestes, collar rojo">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Ubicación (Comuna / Zona)</label>
+                        <input type="text" class="form-control" id="zonaMascota" required placeholder="Ej: Santiago">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Enlace de Foto (URL)</label>
+                        <input type="url" class="form-control" id="fotoMascota" required placeholder="Pega el link de la foto">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Teléfono de Contacto</label>
+                        <input type="tel" class="form-control" id="contactoMascota" required placeholder="+569...">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Publicar Anuncio</button>
+                    <button type="button" class="btn-text" style="width: 100%; margin-top: 1rem;" onclick="cambiarVista('home')">Cancelar</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
